@@ -28,7 +28,11 @@ DEFAULT_ZOTERO_CONFIG = Path.home() / ".zotero"
 DEFAULT_ZOTERO_PATH = Path.home() / "Zotero"
 DEFAULT_ZOTERO_BASE_DIR = Path.home() / "papers"
 DEFAULT_ROFI_ARGS = "-i"  # case insensitive
-DEFAULT_VIEWER = "xdg-open %u"
+## RDU:
+## DEFAULT_VIEWER = "xdg-open %u"
+## DEFAULT_VIEWER = "/home/ramon/bin/zotero -url %u"
+## DEFAULT_VIEWER = "/home/ramon/bin/zotero-transform-old-file-names.sh %u"
+DEFAULT_VIEWER = "/home/ramon/bin/launch-zotero-viewer-here.sh %u"
 DEFAULT_PROMPT_PAPER = "paper"
 DEFAULT_PROMPT_ATTACHMENT = "attachment"
 
@@ -41,8 +45,9 @@ FORMAT_AUTHORS_SINGLE = "{author1}"
 FORMAT_AUTHORS_TWO = "{author1} and {author2}"
 FORMAT_AUTHORS_MULTIPLE = "{author1} et al."
 
-FORMAT_PATH_MAXLEN = 80
-FORMAT_PATH_FULLPATH = False
+## RDU: FIXME: set to original values
+FORMAT_PATH_MAXLEN = 800  ## RDU: 800; was 80
+FORMAT_PATH_FULLPATH = True ## RDU: True
 FORMAT_PATH_ENDING_FRACTION = 0.5
 
 # Zotero directories and files
@@ -59,7 +64,7 @@ _QUERY_AUTHORS = """
              JOIN items
                ON t1.itemID = items.itemID)
 """
-
+## RDU: also show html, R, Rnw, org. To show txt specify them below as text.
 _QUERY_TITLES = """
     SELECT parentInfo.itemID,
            parentItemDataValues.value
@@ -80,7 +85,14 @@ _QUERY_TITLES = """
     WHERE  attachmentItemData.fieldID = 1
            AND parentItemData.fieldID = 1
            AND ( itemAttachments.contentType LIKE '%pdf%'
-                 OR itemAttachments.contentType LIKE '%djvu%' )
+                 OR itemAttachments.contentType LIKE '%djvu%'
+                 OR itemAttachments.contentType LIKE '%html%'
+                 OR itemAttachments.contentType LIKE '%epub%'
+                 OR itemAttachments.contentType LIKE '%R%'
+                 OR itemAttachments.contentType LIKE '%Rnw%'
+                 OR itemAttachments.contentType LIKE '%txt%'
+                 OR itemAttachments.contentType LIKE '%text%'
+                 OR itemAttachments.contentType LIKE '%org%' )
 """
 
 _QUERY_DATES = """
@@ -124,7 +136,14 @@ _QUERY_PATHS = """
     WHERE  attachmentItemData.fieldID = 1
            AND parentItemData.fieldID = 1
            AND ( itemAttachments.contentType LIKE '%pdf%'
-                 OR itemAttachments.contentType LIKE '%djvu%' )
+                 OR itemAttachments.contentType LIKE '%djvu%'
+                 OR itemAttachments.contentType LIKE '%html%'
+                 OR itemAttachments.contentType LIKE '%epub%'
+                 OR itemAttachments.contentType LIKE '%R%'
+                 OR itemAttachments.contentType LIKE '%Rnw%'
+                 OR itemAttachments.contentType LIKE '%txt%'
+                 OR itemAttachments.contentType LIKE '%text%'
+                 OR itemAttachments.contentType LIKE '%org%' )
 """
 
 
